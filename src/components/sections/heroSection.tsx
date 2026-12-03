@@ -61,10 +61,6 @@ const HeroSection = (props: SectionProps) => {
       <div className="relative mt-2 grid grid-cols-1 items-center justify-center gap-10 md:mt-8 md:grid-cols-5 md:gap-12 lg:gap-16">
         <div className="flex flex-col gap-5 md:col-span-3 md:gap-6">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="text-muted font-mono text-xs tracking-[0.2em]">
-              FRONTEND ENGINEERING / 05+ YEARS
-            </span>
-
             {OPEN_TO_WORK && (
               <Tag size="sm">
                 <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-green-500" />
@@ -101,7 +97,7 @@ const HeroSection = (props: SectionProps) => {
               as="Link"
               href={ROUTES.PROJECTS}
               size="lg"
-              variant="bordered-accent"
+              variant="bordered-primary"
             >
               Explore my work
               <FiArrowDownRight className="ml-2 h-4 w-4" />
@@ -111,7 +107,8 @@ const HeroSection = (props: SectionProps) => {
               as="Link"
               href={ROUTES.CONTACT}
               size="lg"
-              variant="bordered-ghost-primary"
+              variant="solid-accent"
+              className="font-semibold"
             >
               Get in touch
             </Button>
@@ -121,7 +118,7 @@ const HeroSection = (props: SectionProps) => {
         </div>
 
         <div className="@container relative my-4 md:col-span-2 md:my-0">
-          <div className="border-brand/20 bg-surface/60 relative overflow-hidden border p-5 sm:p-7">
+          <div className="border-brand/20 bg-surface/60 relative overflow-hidden border p-5 backdrop-blur-xs sm:p-7">
             <div className="border-brand/15 relative flex min-h-40 items-center justify-between overflow-hidden border-b pb-6">
               <div>
                 <p className="text-muted font-mono text-xs tracking-widest">

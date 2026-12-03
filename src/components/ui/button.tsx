@@ -34,7 +34,7 @@ const buttonVariants = cva(
         ],
 
         "bordered-primary": [
-          "border-primary bg-transparent text-white",
+          "border-primary bg-transparent text-white backdrop-blur-xs",
           "hover:-translate-y-0.5 hover:bg-primary/10",
           "hover:shadow-sm hover:shadow-primary/10",
           "active:bg-primary/20",
@@ -42,7 +42,7 @@ const buttonVariants = cva(
         ],
 
         "bordered-accent": [
-          "border-accent bg-transparent text-white",
+          "border-accent bg-transparent text-white backdrop-blur-xs",
           "hover:-translate-y-0.5 hover:bg-accent/10",
           "hover:shadow-sm hover:shadow-accent/10",
           "active:bg-accent/20",

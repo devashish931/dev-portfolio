@@ -73,7 +73,7 @@ export default function Contact() {
           </div>
 
           {/* Contact form */}
-          <div className="border-primary/80 from-primary/5 to-primary/15 border bg-linear-to-br p-6 sm:p-8">
+          <div className="border-primary/80 from-primary/5 to-primary/15 border bg-linear-to-br p-6 backdrop-blur-xs sm:p-8">
             <Formik
               initialValues={initialValues}
               validationSchema={validationSchema}

@@ -15,7 +15,7 @@ export default function ContactSection({
       className={cn("container mx-auto", className)}
       {...restProps}
     >
-      <div className="border-primary/70 bg-primary/10 grid items-center gap-10 border px-7 py-12 sm:px-12 sm:py-16 md:grid-cols-2 md:gap-16 lg:px-16">
+      <div className="border-primary/70 bg-primary/10 grid items-center gap-10 border px-7 py-12 backdrop-blur-xs sm:px-12 sm:py-16 md:grid-cols-2 md:gap-16 lg:px-16">
         {/* Content */}
         <div>
           <h2 className="text-4xl leading-[1.12] font-bold tracking-tight text-white sm:text-5xl">

@@ -116,7 +116,7 @@ const Navbar = ({ onChange }: NavbarProps) => {
                 target="_blank"
                 rel="noreferrer"
               >
-                Resume <FiExternalLink className="ml-1.5 h-3 w-3" />
+                Resume <FiExternalLink className="h-3 w-3" />
               </Button>
             </li>
           </ul>

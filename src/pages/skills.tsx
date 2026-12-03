@@ -36,7 +36,7 @@ export default function SkillsPage() {
             return (
               <section
                 key={category.name}
-                className="border-brand/30 bg-brand/10 border p-5 sm:p-6"
+                className="border-brand/30 bg-elevated/10 border p-5 backdrop-blur-xs sm:p-6"
               >
                 <h2 className="text-xl font-semibold text-white">
                   {category.name}
@@ -53,7 +53,7 @@ export default function SkillsPage() {
                     return (
                       <span
                         key={skill.value}
-                        className="border-brand/40 bg-brand/10 flex items-center justify-center border px-3 py-2 text-sm"
+                        className="border-brand/50 bg-brand/10 flex items-center justify-center border px-3 py-2 text-sm"
                       >
                         <Image
                           src={skill.value}
@@ -75,7 +75,7 @@ export default function SkillsPage() {
           })}
         </div>
 
-        <div className="border-brand/30 mt-10 flex flex-wrap items-center justify-between gap-4 border border-dashed p-5 sm:p-6">
+        <div className="border-brand/30 bg-elevated/10 mt-10 flex flex-wrap items-center justify-between gap-4 border border-dashed p-5 backdrop-blur-xs sm:p-6">
           <p className="text-primary-text/80 text-sm">
             See these tools in real projects.
           </p>
