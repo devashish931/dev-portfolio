@@ -21,7 +21,7 @@ const ProjectCard = ({ item, titleLevel = 3, className }: ProjectCardProps) => {
     <article
       className={cn(
         "group flex h-full min-w-0 flex-col overflow-hidden",
-        "border-brand/30 bg-surface/70 border",
+        "border-brand/30 bg-elevated/50 border backdrop-blur-xs",
         "hover:border-primary/70 transition-colors duration-300",
         className,
       )}
@@ -43,24 +43,22 @@ const ProjectCard = ({ item, titleLevel = 3, className }: ProjectCardProps) => {
 
       {/* Project information */}
       <div className="flex grow flex-col gap-4 p-2 sm:p-3 md:p-4 lg:p-5">
-        <div className="flex h-full flex-col justify-between">
-          <div className="flex flex-col gap-2">
-            <Title
-              className={cn(
-                "font-display text-primary-text leading-tight font-semibold",
-                "group-hover:text-accent transition-colors duration-300",
-                "text-xl sm:text-2xl lg:text-3xl",
-              )}
-            >
-              {title}
-            </Title>
-
-            {shortDescription && (
-              <p className="text-muted max-w-2xl text-xs leading-5 sm:text-sm sm:leading-6 lg:text-base">
-                {shortDescription}
-              </p>
+        <div className="flex h-full flex-col justify-between gap-2">
+          <Title
+            className={cn(
+              "font-display text-primary-text leading-tight font-semibold",
+              "group-hover:text-accent transition-colors duration-300",
+              "text-xl sm:text-2xl lg:text-3xl",
             )}
-          </div>
+          >
+            {title}
+          </Title>
+
+          {shortDescription && (
+            <p className="text-muted max-w-2xl text-xs leading-5 sm:text-sm sm:leading-6 lg:text-base">
+              {shortDescription}
+            </p>
+          )}
 
           {/* Technologies */}
           {tags && tags.length > 0 && (

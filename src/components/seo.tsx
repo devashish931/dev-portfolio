@@ -11,7 +11,7 @@ type SEOProps = {
 
 const SITE_NAME = SUBJECT_DATA.fullName;
 const SITE_URL = "https://devtrehan.in";
-const DEFAULT_IMAGE = "/images/dev-1.webp";
+const DEFAULT_IMAGE = "/images/og-image.webp";
 
 export default function SEO({
   title,

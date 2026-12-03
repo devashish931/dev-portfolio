@@ -18,7 +18,7 @@ export function ContactCard({
       href={href}
       target={external ? "_blank" : undefined}
       rel={external ? "noopener noreferrer" : undefined}
-      className="border-brand/40 bg-brand/15 hover:border-accent/60 flex items-center gap-4 border p-5 transition-colors"
+      className="border-brand/40 bg-brand/10 hover:border-accent/60 flex items-center gap-4 border p-5 backdrop-blur-xs transition-colors"
     >
       <span className="text-accent shrink-0 text-xl">{icon}</span>
 

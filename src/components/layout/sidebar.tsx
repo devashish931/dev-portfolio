@@ -55,78 +55,79 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
           aria-label="Navigation Menu"
           ref={ref}
         >
-          <div>
-            <div className="border-brand/30 flex h-16 w-full items-center justify-between gap-4 border-b px-6">
-              <NavLink
-                href={ROUTES.HOME}
-                onClick={onClose}
-                className="flex shrink-0 items-center text-xl"
-              >
-                <span className="border-brand/80 text-brand mr-2 flex h-10 w-10 items-center justify-center border-2 p-1 text-lg font-extrabold uppercase">
-                  DT
-                </span>
-
-                <span>{SUBJECT_DATA.name.firstName}</span>
-              </NavLink>
-              <Button
-                onClick={onClose}
-                icon
-                className="border-brand/50! hover:border-brand! border! bg-transparent! p-2!"
-                aria-label="Close Menu"
-              >
-                <AiOutlineClose size={20} />
-              </Button>
-            </div>
-
-            <div className="flex flex-col py-4">
-              <ul aria-label="Main Navigation">
-                {LINKS.map(({ name, href, options }) => {
-                  const active = isActiveLink(href, pathname);
-
-                  return (
-                    <li key={name}>
-                      <NavLink
-                        href={href}
-                        className={cn(
-                          "flex items-center justify-between border-l-2 border-transparent py-4 pr-6 pl-5.5 text-lg font-semibold transition-colors duration-200",
-                          active
-                            ? "border-accent! text-accent"
-                            : "text-primary-text hover:text-accent",
-                        )}
-                        {...(options || {})}
-                        onClick={onClose}
-                      >
-                        {name}
-                        <FiArrowRight
-                          className={cn(
-                            "h-5 w-5 transition-transform duration-200",
-                            active
-                              ? "text-accent translate-x-0"
-                              : "text-primary-text/60 group-hover:translate-x-1",
-                          )}
-                        />
-                      </NavLink>
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
-
-          <div className="px-6 pb-4">
-            <ThemeSelector className="mb-4" />
-            <Button
-              as="Link"
-              href={SUBJECT_DATA.resume}
-              variant="solid-accent"
-              className="h-14 w-full justify-center text-base font-bold text-black"
-              target="_blank"
-              rel="noreferrer"
+          <div className="border-brand/30 flex h-16 w-full items-center justify-between gap-4 border-b px-6">
+            <NavLink
+              href={ROUTES.HOME}
+              onClick={onClose}
+              className="flex shrink-0 items-center text-xl"
             >
-              Download resume
-            </Button>
+              <span className="border-brand/80 text-brand mr-2 flex h-10 w-10 items-center justify-center border-2 p-1 text-lg font-extrabold uppercase">
+                DT
+              </span>
 
-            <SocialMediaButtons className="border-brand/50! hover:border-brand! my-4 w-55 border! bg-transparent!" />
+              <span>{SUBJECT_DATA.name.firstName}</span>
+            </NavLink>
+            <Button
+              onClick={onClose}
+              icon
+              className="border-brand/50! hover:border-brand! border! bg-transparent! p-2!"
+              aria-label="Close Menu"
+            >
+              <AiOutlineClose size={20} />
+            </Button>
+          </div>
+          <div className="h-full max-h-[calc(100vh-64px)] w-full overflow-y-auto">
+            <div>
+              <div className="flex flex-col py-4">
+                <ul aria-label="Main Navigation">
+                  {LINKS.map(({ name, href, options }) => {
+                    const active = isActiveLink(href, pathname);
+
+                    return (
+                      <li key={name}>
+                        <NavLink
+                          href={href}
+                          className={cn(
+                            "flex items-center justify-between border-l-2 border-transparent py-4 pr-6 pl-5.5 text-lg font-semibold transition-colors duration-200",
+                            active
+                              ? "border-accent! text-accent"
+                              : "text-primary-text hover:text-accent",
+                          )}
+                          {...(options || {})}
+                          onClick={onClose}
+                        >
+                          {name}
+                          <FiArrowRight
+                            className={cn(
+                              "h-5 w-5 transition-transform duration-200",
+                              active
+                                ? "text-accent translate-x-0"
+                                : "text-primary-text/60 group-hover:translate-x-1",
+                            )}
+                          />
+                        </NavLink>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+
+            <div className="px-6 pb-4">
+              <ThemeSelector className="mb-4" />
+              <Button
+                as="Link"
+                href={SUBJECT_DATA.resume}
+                variant="solid-accent"
+                className="h-14 w-full justify-center text-base font-bold text-black"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Download resume
+              </Button>
+
+              <SocialMediaButtons className="my-4 w-55" />
+            </div>
           </div>
         </div>
       </div>

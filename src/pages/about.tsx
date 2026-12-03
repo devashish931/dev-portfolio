@@ -90,7 +90,7 @@ export default function AboutPage() {
           </div>
 
           {/* Profile details instead of repeating homepage photo */}
-          <aside className="border-brand/40 bg-primary/10 h-fit border">
+          <aside className="border-brand/40 bg-primary/10 h-fit border backdrop-blur-xs">
             {PROFILE_DETAILS.map((detail) => (
               <div
                 key={detail.label}
@@ -123,7 +123,7 @@ export default function AboutPage() {
             {PRINCIPLES.map((principle) => (
               <article
                 key={principle.number}
-                className="border-brand/40 bg-primary/10 border p-5 sm:p-6"
+                className="border-brand/40 bg-primary/10 border p-5 backdrop-blur-xs sm:p-6"
               >
                 <span className="text-accent text-2xl font-bold">
                   {principle.number}

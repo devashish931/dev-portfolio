@@ -65,7 +65,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
               className="object-cover object-top"
             />
           </div>
-          <div className="border-brand/30 bg-brand/10 col-span-1 mb-16 grid grid-cols-1 border md:grid-cols-4 lg:h-full lg:grid-cols-1">
+          <div className="border-brand/30 bg-brand/10 col-span-1 mb-16 grid grid-cols-1 border backdrop-blur-xs md:grid-cols-4 lg:h-full lg:grid-cols-1">
             <MetadataItem label="Role" value={project.role} />
             <MetadataItem label="Year" value={project.year} />
             <MetadataItem label="Team" value={project.team} />
@@ -118,7 +118,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
 
           <aside className="cols-span-1 space-y-5 lg:self-start">
             {project.technologies?.length ? (
-              <section className="border-brand/30 bg-brand/10 border p-5">
+              <section className="border-brand/30 bg-brand/10 border p-5 backdrop-blur-xs">
                 <h2 className="mb-4 text-lg font-semibold text-white">
                   Tech stack
                 </h2>
@@ -137,7 +137,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
             ) : null}
 
             {project.tags?.length ? (
-              <section className="border-brand/30 bg-brand/10 border p-5">
+              <section className="border-brand/30 bg-brand/10 border p-5 backdrop-blur-xs">
                 <h2 className="mb-4 text-lg font-semibold text-white">Tags</h2>
 
                 <div className="flex flex-wrap gap-2">
@@ -172,7 +172,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
             <Link
               replace
               href={`/projects/${nextProject.slug}`}
-              className="group border-brand/30 bg-brand/10 hover:border-accent/60 hover:bg-brand/20 flex items-center justify-between border p-5 transition-colors sm:p-7"
+              className="group border-brand/30 bg-brand/10 hover:border-accent/60 hover:bg-brand/20 flex items-center justify-between border p-5 backdrop-blur-xs transition-colors sm:p-7"
             >
               <div>
                 <p className="text-primary-text/70 mb-2 text-sm">
