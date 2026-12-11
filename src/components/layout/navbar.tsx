@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AiOutlineMenu } from "react-icons/ai";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import Button from "../ui/button";
 import NavLink from "../navLink";
@@ -7,8 +6,7 @@ import Sidebar from "./sidebar";
 import { LINKS, ROUTES } from "@/config/appConfig";
 import { useRouter } from "next/router";
 import cn from "@/lib/utils";
-import { FiExternalLink } from "react-icons/fi";
-import { LuPalette } from "react-icons/lu";
+import { FiExternalLink, FiMenu } from "react-icons/fi";
 import { ThemeSelector } from "../themeSelector";
 
 interface NavbarProps {
@@ -129,7 +127,7 @@ const Navbar = ({ onChange }: NavbarProps) => {
             aria-label="Open Navigation"
             aria-expanded={nav}
           >
-            <AiOutlineMenu size={25} />
+            <FiMenu size={25} />
           </Button>
         </div>
       </div>

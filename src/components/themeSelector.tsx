@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { LuPalette, LuCheck } from "react-icons/lu";
+import { useSyncExternalStore } from "react";
+import { LuSwatchBook } from "react-icons/lu";
 import { Dropdown } from "./ui/dropdown";
 import Button from "./ui/button";
 import {
@@ -11,24 +11,49 @@ import {
   THEMES,
 } from "@/config/constants/themes";
 import cn from "@/lib/utils";
+import { FiCheck } from "react-icons/fi";
+import { CUSTOM_EVENTS } from "@/config/constants/events";
 
 interface ThemeSelectorProps {
   className?: string;
 }
+
+const subscribeToTheme = (cb: () => void): (() => void) => {
+  const handleStorageChange = (event: StorageEvent) => {
+    if (event.key === THEME_STORAGE_KEY) {
+      cb();
+    }
+  };
+  window.addEventListener("storage", handleStorageChange);
+  window.addEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE, cb);
+
+  return () => {
+    window.addEventListener("storage", handleStorageChange);
+    window.addEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE, cb);
+  };
+};
+
+const getThemeSnapshot = (): ThemeName => {
+  const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+  const isValidTheme = THEMES.some((theme) => theme.id === savedTheme);
+
+  return isValidTheme ? (savedTheme as ThemeName) : DEFAULT_THEME;
+};
+
 export function ThemeSelector({ className }: ThemeSelectorProps) {
-  const [activeTheme, setActiveTheme] = useState<ThemeName>(DEFAULT_THEME);
+  const activeTheme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    () => DEFAULT_THEME,
+  );
 
-  useEffect(() => {
-    const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    const isValidTheme = THEMES.some((theme) => theme.id === savedTheme);
-
-    const theme = isValidTheme ? (savedTheme as ThemeName) : DEFAULT_THEME;
-
-    setActiveTheme(theme);
-  }, []);
+  function setTheme(newTheme: ThemeName): void {
+    localStorage?.setItem(THEME_STORAGE_KEY, newTheme);
+    window.dispatchEvent(new Event(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE));
+  }
 
   const selectTheme = (theme: ThemeName) => {
-    setActiveTheme(theme);
+    setTheme(theme);
     document.documentElement.setAttribute("data-theme", theme);
     localStorage.setItem(THEME_STORAGE_KEY, theme);
   };
@@ -45,11 +70,15 @@ export function ThemeSelector({ className }: ThemeSelectorProps) {
           menuClassName="w-64"
           trigger={
             <Button
-              variant="ghost"
+              variant="bordered-ghost-accent"
               aria-label="Choose color theme"
-              className="p-2!"
+              className="border-accent/30 p-1.5!"
+              size="icon"
             >
-              <LuPalette style={{ color: active.primary }} className="size-5" />
+              <LuSwatchBook
+                style={{ color: active.primary }}
+                className="size-4.5"
+              />
             </Button>
           }
         >
@@ -80,7 +109,7 @@ export function ThemeSelector({ className }: ThemeSelectorProps) {
                 </span>
 
                 {activeTheme === theme.id && (
-                  <LuCheck className="text-brand size-4" />
+                  <FiCheck className="text-brand size-4" />
                 )}
               </button>
             ))}
@@ -91,7 +120,7 @@ export function ThemeSelector({ className }: ThemeSelectorProps) {
       {/* Mobile: expanded selector for sidebar */}
       <div className={cn("md:hidden", className)}>
         <div className="mb-3 flex items-center gap-2">
-          <LuPalette className="text-muted size-4" />
+          <LuSwatchBook className="text-muted size-4" />
           <span className="text-primary-text text-sm font-semibold">
             Appearance
           </span>
@@ -117,7 +146,7 @@ export function ThemeSelector({ className }: ThemeSelectorProps) {
               </span>
 
               {activeTheme === theme.id && (
-                <LuPalette className="text-brand size-3 shrink-0" />
+                <LuSwatchBook className="text-brand size-3 shrink-0" />
               )}
             </button>
           ))}
