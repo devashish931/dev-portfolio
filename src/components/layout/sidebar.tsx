@@ -1,6 +1,5 @@
-import React, { forwardRef, useEffect, useRef } from "react";
-import { AiOutlineClose } from "react-icons/ai";
-import { FiArrowRight } from "react-icons/fi";
+import React, { forwardRef, useEffect } from "react";
+import { FiArrowRight, FiX } from "react-icons/fi";
 import { useRouter } from "next/router";
 import { LINKS, ROUTES } from "@/config/appConfig";
 import SocialMediaButtons from "../socialMediaButtons";
@@ -73,7 +72,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
               className="border-brand/50! hover:border-brand! border! bg-transparent! p-2!"
               aria-label="Close Menu"
             >
-              <AiOutlineClose size={20} />
+              <FiX size={20} />
             </Button>
           </div>
           <div className="h-full max-h-[calc(100vh-64px)] w-full overflow-y-auto">
