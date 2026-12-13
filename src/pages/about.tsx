@@ -49,7 +49,7 @@ export default function AboutPage() {
             <p>
               I am a Senior Frontend Developer with 5+ years of experience
               building scalable web applications with React, Next.js, TypeScript
-              and other mordern frontend technologies. My work focuses on
+              and other modern frontend technologies. My work focuses on
               frontend architecture, performance optimization, reusable
               components and CMS integration.
             </p>

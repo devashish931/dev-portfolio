@@ -11,7 +11,7 @@ import { SectionProps } from "@/types/common";
 
 const threshold = 100;
 
-const HeroSection = (props: SectionProps) => {
+const HeroSection = ({ className, ...restProps }: SectionProps) => {
   const heroRef = useRef<HTMLElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
   const [scrollIndicatorVisible, setScrollIndicatorVisible] = useState(true);
@@ -45,11 +45,11 @@ const HeroSection = (props: SectionProps) => {
       className={cn(
         "mx-auto flex h-full min-h-[min(calc(100vh-64px),760px)]",
         "w-full flex-col justify-around gap-8 md:gap-12",
-        props.className,
+        className,
       )}
       id={SECTIONS.Hero}
       ref={heroRef}
-      {...props}
+      {...restProps}
     >
       <div
         ref={sentinelRef}
@@ -205,7 +205,9 @@ const HeroSection = (props: SectionProps) => {
           onClick={scrollDown}
           className={cn(
             "fixed bottom-4 left-[50%] z-50 hidden translate-x-[-50%] cursor-pointer transition-opacity duration-300 ease-in-out lg:block xl:absolute xl:-bottom-8",
-            scrollIndicatorVisible ? "opacity-100" : "opacity-0",
+            scrollIndicatorVisible
+              ? "opacity-100"
+              : "pointer-events-none opacity-0",
           )}
         >
           <span className="flex h-12 animate-bounce flex-col items-center justify-center">

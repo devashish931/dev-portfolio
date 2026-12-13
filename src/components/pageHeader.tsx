@@ -32,9 +32,9 @@ export default function PageHeader({
         onClick={handleBack}
         variant="ghost"
         disableHoverStyles
-        className="text-primary-text/80 mt-1 mb-6 h-9 -translate-x-4"
+        className="group text-primary-text/80 mt-1 mb-6 h-9 -translate-x-2.5 pl-2.5"
       >
-        <FiArrowLeft className="mr-1 h-5 w-5" />
+        <FiArrowLeft className="mr-1 h-5 w-5 transition-transform duration-300 ease-in-out group-hover:-translate-x-2" />
         Back
       </Button>
 

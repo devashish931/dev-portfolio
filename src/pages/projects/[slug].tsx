@@ -116,7 +116,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
             ) : null}
           </div>
 
-          <aside className="cols-span-1 space-y-5 lg:self-start">
+          <aside className="col-span-1 space-y-5 lg:self-start">
             {project.technologies?.length ? (
               <section className="border-brand/30 bg-brand/10 border p-5 backdrop-blur-xs">
                 <h2 className="mb-4 text-lg font-semibold text-white">

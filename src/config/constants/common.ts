@@ -4,6 +4,7 @@ export const SUBJECT_DATA = {
     lastName: "Trehan",
   },
   fullName: "Devashish Trehan",
+  siteUrl: "https://devtrehan.in",
   role: "Senior Frontend Developer",
   location: "Agra, India",
   experience: "5+ years",

@@ -18,6 +18,9 @@ export function FormField({
   error?: string;
   touched?: boolean;
 }) {
+  const showError = Boolean(error && touched);
+  const errorId = `${name}-error`;
+
   return (
     <div className="flex flex-col gap-2">
       <label htmlFor={name} className="text-sm font-semibold text-white">
@@ -31,14 +34,18 @@ export function FormField({
         as={as}
         rows={as === "textarea" ? 5 : undefined}
         placeholder={placeholder}
+        aria-invalid={showError || undefined}
+        aria-describedby={showError ? errorId : undefined}
         className={cn(
           "bg-background/70 placeholder:text-primary-text/60 focus:border-accent w-full border px-4 py-3 text-white outline-hidden transition-colors",
-          error ? "border-red-500" : "border-brand/40",
+          showError ? "border-red-500" : "border-brand/40",
         )}
       />
 
-      {error && touched && (
-        <span className="text-sm text-red-500">{error}</span>
+      {showError && (
+        <span id={errorId} role="alert" className="text-sm text-red-500">
+          {error}
+        </span>
       )}
     </div>
   );

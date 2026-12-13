@@ -18,7 +18,6 @@ const MyApp: AppType<{}> = ({ Component, pageProps }) => {
       <MouseCustom />
       <main className={cn(spaceGrotesk.className, "selection:bg-brand/30")}>
         <Head>
-          <meta name="description" content="portfolio" />
           <link rel="icon" href="/favicon.svg" />
         </Head>
         <MainLayout>

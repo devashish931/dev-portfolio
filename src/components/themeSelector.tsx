@@ -25,11 +25,11 @@ const subscribeToTheme = (cb: () => void): (() => void) => {
     }
   };
   window.addEventListener("storage", handleStorageChange);
-  window.addEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE, cb);
+  window.addEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHANGE, cb);
 
   return () => {
-    window.addEventListener("storage", handleStorageChange);
-    window.addEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE, cb);
+    window.removeEventListener("storage", handleStorageChange);
+    window.removeEventListener(CUSTOM_EVENTS.LOCAL_THEME_CHANGE, cb);
   };
 };
 
@@ -49,13 +49,12 @@ export function ThemeSelector({ className }: ThemeSelectorProps) {
 
   function setTheme(newTheme: ThemeName): void {
     localStorage?.setItem(THEME_STORAGE_KEY, newTheme);
-    window.dispatchEvent(new Event(CUSTOM_EVENTS.LOCAL_THEME_CHNAGE));
+    window.dispatchEvent(new Event(CUSTOM_EVENTS.LOCAL_THEME_CHANGE));
   }
 
   const selectTheme = (theme: ThemeName) => {
     setTheme(theme);
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(THEME_STORAGE_KEY, theme);
   };
 
   const active = THEMES.find((theme) => theme.id === activeTheme)!;

@@ -1,4 +1,4 @@
-import { Form, Formik } from "formik";
+import { Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import React from "react";
 
@@ -30,6 +30,7 @@ const initialValues = {
   name: "",
   email: "",
   message: "",
+  company: "",
 };
 
 export default function Contact() {
@@ -84,6 +85,10 @@ export default function Contact() {
                   if (response.status === 200) {
                     toast.success("Message sent successfully!");
                     resetForm();
+                  } else if (response.status === 429) {
+                    toast.error(
+                      "Too many messages. Please try again later or email me directly.",
+                    );
                   } else {
                     toast.error("Something went wrong. Please try again.");
                   }
@@ -94,6 +99,16 @@ export default function Contact() {
             >
               {({ errors, touched, isSubmitting }) => (
                 <Form className="flex flex-col gap-5">
+                  {/* Honeypot: hidden from people, bots tend to fill it in */}
+                  <div aria-hidden="true" className="hidden">
+                    <label htmlFor="company">Company</label>
+                    <Field
+                      id="company"
+                      name="company"
+                      tabIndex={-1}
+                      autoComplete="off"
+                    />
+                  </div>
                   <FormField
                     name="name"
                     label="Name"
