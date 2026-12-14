@@ -8,6 +8,7 @@ import cn from "@/lib/utils";
 import NavLink from "../navLink";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import { ThemeSelector } from "../themeSelector";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -18,24 +19,14 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
   ({ isOpen, onClose }, ref) => {
     const { pathname } = useRouter();
 
+    useBodyScrollLock(isOpen);
+
     const isActiveLink = (path: string, currentPath: string) => {
       if (path === ROUTES.HOME) {
         return currentPath.split("?")[0] === ROUTES.HOME;
       }
       return currentPath.startsWith(path);
     };
-
-    useEffect(() => {
-      if (!isOpen) return;
-
-      const originalOverflow = document.body.style.overflow;
-
-      document.body.style.overflow = "hidden";
-
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }, [isOpen]);
 
     return (
       <div

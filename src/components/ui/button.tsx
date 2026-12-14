@@ -1,7 +1,7 @@
 import cn from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
 import Link from "next/link";
-import React from "react";
+import React, { forwardRef } from "react";
 
 const buttonVariants = cva(
   [
@@ -91,7 +91,13 @@ const buttonVariants = cva(
   },
 );
 
-interface ButtonProps extends VariantProps<typeof buttonVariants> {
+interface ButtonProps
+  extends
+    VariantProps<typeof buttonVariants>,
+    Omit<
+      React.ButtonHTMLAttributes<HTMLButtonElement | HTMLAnchorElement>,
+      "onClick" | "type"
+    > {
   children: React.ReactNode;
   as?: "button" | "a" | "Link";
   href?: string;
@@ -106,89 +112,101 @@ interface ButtonProps extends VariantProps<typeof buttonVariants> {
   type?: React.ComponentProps<"button">["type"];
 }
 
-const Button = ({
-  children,
-  as = "button",
-  href,
-  className,
-  icon = false,
-  disabled = false,
-  onClick,
-  download,
-  target,
-  rel,
-  disableHoverStyles,
-  variant,
-  size,
-  type,
-  hover,
-  ...props
-}: ButtonProps) => {
-  const classNames = cn(
-    buttonVariants({
+type ButtonRef = HTMLButtonElement | HTMLAnchorElement;
+
+const Button = forwardRef<ButtonRef, ButtonProps>(
+  (
+    {
+      children,
+      as = "button",
+      href,
+      className,
+      icon = false,
+      disabled = false,
+      onClick,
+      download,
+      target,
+      rel,
+      disableHoverStyles,
       variant,
-      size: size ?? (icon ? "icon" : "default"),
-      hover: disableHoverStyles ? "none" : "default",
-    }),
-    disabled && "pointer-events-none opacity-50",
-    className,
-  );
-
-  if (as === "button") {
-    return (
-      <button
-        {...props}
-        className={classNames}
-        disabled={disabled}
-        type={type}
-        onClick={onClick}
-      >
-        {children}
-      </button>
+      size,
+      type,
+      hover,
+      ...props
+    },
+    ref,
+  ) => {
+    const classNames = cn(
+      buttonVariants({
+        variant,
+        size: size ?? (icon ? "icon" : "default"),
+        hover: disableHoverStyles ? "none" : "default",
+      }),
+      disabled && "pointer-events-none opacity-50",
+      className,
     );
-  }
 
-  if (as === "a") {
+    if (as === "button") {
+      return (
+        <button
+          {...props}
+          ref={ref as React.Ref<HTMLButtonElement>}
+          className={classNames}
+          disabled={disabled}
+          type={type}
+          onClick={onClick}
+        >
+          {children}
+        </button>
+      );
+    }
+
+    if (as === "a") {
+      return (
+        <a
+          {...props}
+          ref={ref as React.Ref<HTMLAnchorElement>}
+          className={classNames}
+          href={disabled ? undefined : href}
+          target={target}
+          rel={rel}
+          download={download}
+          aria-disabled={disabled || undefined}
+          tabIndex={disabled ? -1 : undefined}
+          onClick={disabled ? undefined : onClick}
+        >
+          {children}
+        </a>
+      );
+    }
+
+    if (!href) return null;
+
     return (
-      <a
+      <Link
         {...props}
+        ref={ref as React.Ref<HTMLAnchorElement>}
         className={classNames}
-        href={disabled ? undefined : href}
+        href={disabled ? "#" : href}
         target={target}
         rel={rel}
         download={download}
         aria-disabled={disabled || undefined}
         tabIndex={disabled ? -1 : undefined}
-        onClick={disabled ? undefined : onClick}
+        onClick={(event) => {
+          if (disabled) {
+            event.preventDefault();
+            return;
+          }
+          onClick?.(event);
+        }}
       >
         {children}
-      </a>
+      </Link>
     );
-  }
-
-  if (!href) return null;
-
-  return (
-    <Link
-      {...props}
-      className={classNames}
-      href={disabled ? "#" : href}
-      target={target}
-      rel={rel}
-      download={download}
-      aria-disabled={disabled || undefined}
-      tabIndex={disabled ? -1 : undefined}
-      onClick={(event) => {
-        if (disabled) {
-          event.preventDefault();
-          return;
-        }
-        onClick?.(event);
-      }}
-    >
-      {children}
-    </Link>
-  );
-};
+  },
+);
 
 export default Button;
+
+Button.displayName = "Button";

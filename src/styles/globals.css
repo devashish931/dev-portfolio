@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
 /* `light:` / `dark:` utilities for one-off tweaks; prefer semantic tokens. */
 @custom-variant light (&:where([data-theme="daylight"], [data-theme="daylight"] *));

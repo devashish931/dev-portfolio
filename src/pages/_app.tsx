@@ -4,6 +4,7 @@ import { Space_Grotesk } from "next/font/google";
 import Head from "next/head";
 import MainLayout from "@/components/layout/MainLayout";
 import MouseCustom from "@/components/mouseCustom";
+import ChatAssistant from "@/components/chat/chatAssistant";
 import cn from "@/lib/utils";
 
 const spaceGrotesk = Space_Grotesk({
@@ -23,6 +24,7 @@ const MyApp: AppType<{}> = ({ Component, pageProps }) => {
         <MainLayout>
           <Component {...pageProps} />
         </MainLayout>
+        <ChatAssistant />
       </main>
     </>
   );
