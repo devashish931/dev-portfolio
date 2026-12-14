@@ -18,7 +18,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         "solid-primary": [
-          "border-primary bg-primary text-white",
+          "border-primary bg-primary text-on-primary",
           "hover:-translate-y-0.5 hover:border-primary/80 hover:bg-primary/90",
           "hover:shadow-md hover:shadow-primary/15",
           "active:bg-primary/80",
@@ -26,7 +26,7 @@ const buttonVariants = cva(
         ],
 
         "solid-accent": [
-          "border-accent bg-accent text-black",
+          "border-accent bg-accent text-on-accent",
           "hover:-translate-y-0.5 hover:border-accent/80 hover:bg-accent/90",
           "hover:shadow-md hover:shadow-accent/15",
           "active:bg-accent/80",
@@ -34,7 +34,7 @@ const buttonVariants = cva(
         ],
 
         "bordered-primary": [
-          "border-primary bg-transparent text-white backdrop-blur-xs",
+          "border-primary bg-transparent text-heading backdrop-blur-xs",
           "hover:-translate-y-0.5 hover:bg-primary/10",
           "hover:shadow-sm hover:shadow-primary/10",
           "active:bg-primary/20",
@@ -42,7 +42,7 @@ const buttonVariants = cva(
         ],
 
         "bordered-accent": [
-          "border-accent bg-transparent text-white backdrop-blur-xs",
+          "border-accent bg-transparent text-heading backdrop-blur-xs",
           "hover:-translate-y-0.5 hover:bg-accent/10",
           "hover:shadow-sm hover:shadow-accent/10",
           "active:bg-accent/20",
@@ -50,20 +50,20 @@ const buttonVariants = cva(
         ],
 
         ghost: [
-          "border-transparent bg-transparent text-white",
-          "hover:bg-white/5 hover:text-accent",
-          "active:bg-white/10",
+          "border-transparent bg-transparent text-heading",
+          "hover:bg-heading/5 hover:text-accent",
+          "active:bg-heading/10",
         ],
 
         "bordered-ghost-primary": [
-          "border-primary bg-transparent text-white",
+          "border-primary bg-transparent text-heading",
           "hover:-translate-y-0.5 hover:border-primary/80 hover:bg-primary/10",
           "active:bg-primary/20",
           "focus-visible:ring-primary",
         ],
 
         "bordered-ghost-accent": [
-          "border-accent bg-transparent text-white",
+          "border-accent bg-transparent text-heading",
           "hover:-translate-y-0.5 hover:border-accent/80 hover:bg-accent/10",
           "active:bg-accent/20",
           "focus-visible:ring-accent",

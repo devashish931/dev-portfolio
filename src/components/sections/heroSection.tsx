@@ -63,7 +63,7 @@ const HeroSection = ({ className, ...restProps }: SectionProps) => {
           <div className="flex flex-wrap items-center gap-3">
             {OPEN_TO_WORK && (
               <Tag size="sm">
-                <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-green-500" />
+                <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-success" />
                 Open to new opportunities
               </Tag>
             )}

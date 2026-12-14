@@ -30,6 +30,7 @@
     "zod": "^3.21.4"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/eslint": "^8.37.0",
     "@types/lodash": "^4.17.12",

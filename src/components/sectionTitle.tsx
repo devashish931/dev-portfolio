@@ -47,7 +47,7 @@ const SectionTitle = ({
 
         <Title
           className={cn(
-            "font-display text-3xl leading-tight font-bold text-white sm:text-4xl md:text-5xl",
+            "font-display text-3xl leading-tight font-bold text-heading sm:text-4xl md:text-5xl",
             titleClassName,
           )}
         >

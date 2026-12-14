@@ -19,7 +19,7 @@ const NavLink: React.FC<NavLinkProps> = ({
   return (
     <Link
       className={cn(
-        "cursor-pointer border-black text-sm font-medium uppercase",
+        "cursor-pointer text-sm font-medium uppercase",
         asButton && "",
         className,
       )}

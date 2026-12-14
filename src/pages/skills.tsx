@@ -38,7 +38,7 @@ export default function SkillsPage() {
                 key={category.name}
                 className="border-brand/30 bg-elevated/10 border p-5 backdrop-blur-xs sm:p-6"
               >
-                <h2 className="text-xl font-semibold text-white">
+                <h2 className="text-xl font-semibold text-heading">
                   {category.name}
                 </h2>
 

@@ -119,7 +119,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
           <aside className="col-span-1 space-y-5 lg:self-start">
             {project.technologies?.length ? (
               <section className="border-brand/30 bg-brand/10 border p-5 backdrop-blur-xs">
-                <h2 className="mb-4 text-lg font-semibold text-white">
+                <h2 className="mb-4 text-lg font-semibold text-heading">
                   Tech stack
                 </h2>
 
@@ -138,7 +138,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
 
             {project.tags?.length ? (
               <section className="border-brand/30 bg-brand/10 border p-5 backdrop-blur-xs">
-                <h2 className="mb-4 text-lg font-semibold text-white">Tags</h2>
+                <h2 className="mb-4 text-lg font-semibold text-heading">Tags</h2>
 
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -159,7 +159,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
               target="_blank"
               rel="noopener noreferrer"
               variant="solid-accent"
-              className="min-h-11 w-full justify-center font-semibold text-black"
+              className="min-h-11 w-full justify-center font-semibold"
             >
               Visit live site
               <FiExternalLink className="ml-2" />
@@ -179,7 +179,7 @@ export default function ProjectPage({ project }: { project: ProjectItem }) {
                   Next project
                 </p>
 
-                <h2 className="text-xl font-semibold text-white sm:text-2xl">
+                <h2 className="text-xl font-semibold text-heading sm:text-2xl">
                   {nextProject.title}
                 </h2>
               </div>
@@ -198,7 +198,7 @@ function MetadataItem({ label, value }: { label: string; value: string }) {
     <div className="border-brand/30 min-w-0 border-b p-4 last:border-b-0 md:border-r md:last:border-r-0 lg:border-b lg:last:border-b-0">
       <p className="text-primary-text/60 mb-1 text-xs">{label}</p>
 
-      <p className="truncate text-sm font-semibold text-white capitalize">
+      <p className="truncate text-sm font-semibold text-heading capitalize">
         {value}
       </p>
     </div>

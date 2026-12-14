@@ -99,7 +99,7 @@ export default function AboutPage() {
                 <span className="text-primary-text/90 text-sm">
                   {detail.label}
                 </span>
-                <span className="text-right text-sm font-semibold text-white">
+                <span className="text-right text-sm font-semibold text-heading">
                   {detail.value}
                 </span>
               </div>
@@ -114,7 +114,7 @@ export default function AboutPage() {
               How I work
             </p>
 
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
               Principles I bring to a team
             </h2>
           </div>
@@ -129,7 +129,7 @@ export default function AboutPage() {
                   {principle.number}
                 </span>
 
-                <h3 className="mt-4 text-lg font-semibold text-white">
+                <h3 className="mt-4 text-lg font-semibold text-heading">
                   {principle.title}
                 </h3>
 

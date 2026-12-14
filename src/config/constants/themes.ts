@@ -34,6 +34,13 @@ export const THEMES = [
     primary: "#ea580c",
     accent: "#eab88a",
   },
+  // {
+  //   id: "daylight",
+  //   name: "Daylight",
+  //   description: "Light · Indigo & Teal",
+  //   primary: "#4f46e5",
+  //   accent: "#0f766e",
+  // },
 ] as const;
 
 export type ThemeName = (typeof THEMES)[number]["id"];

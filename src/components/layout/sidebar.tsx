@@ -40,7 +40,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
     return (
       <div
         className={cn(
-          "bg-black/70 transition-all duration-500 md:hidden",
+          "bg-overlay transition-all duration-500 md:hidden",
           isOpen ? "fixed top-0 left-0 h-screen w-full" : "",
         )}
       >
@@ -118,7 +118,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
                 as="Link"
                 href={SUBJECT_DATA.resume}
                 variant="solid-accent"
-                className="h-14 w-full justify-center text-base font-bold text-black"
+                className="h-14 w-full justify-center text-base font-bold"
                 target="_blank"
                 rel="noreferrer"
               >

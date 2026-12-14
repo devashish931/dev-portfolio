@@ -40,7 +40,7 @@ export default function ExperiencePage() {
 
                   {/* Role details */}
                   <div className="min-w-0">
-                    <h2 className="text-xl leading-snug font-bold text-white sm:text-2xl">
+                    <h2 className="text-xl leading-snug font-bold text-heading sm:text-2xl">
                       {experience.position}
                     </h2>
 
@@ -91,7 +91,7 @@ export default function ExperiencePage() {
                   </p>
 
                   <div>
-                    <h2 className="text-lg font-bold text-white sm:text-xl">
+                    <h2 className="text-lg font-bold text-heading sm:text-xl">
                       {education.degree}
                     </h2>
 
