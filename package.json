@@ -5,7 +5,7 @@
   "scripts": {
     "generate:seo": "tsx scripts/generateSeoFiles",
     "build": "yarn generate:seo && next build",
-    "dev": "next dev",
+    "dev": "next dev --turbopack",
     "lint": "yarn eslint .",
     "start": "next start",
     "format": "prettier --write ."
@@ -19,7 +19,7 @@
     "class-variance-authority": "^0.7.1",
     "dotenv": "^16.3.1",
     "formik": "^2.4.2",
-    "next": "14.2.35",
+    "next": "15.5.29",
     "nodemailer": "^6.9.4",
     "react": "18.3.1",
     "react-dom": "18.3.1",
@@ -36,12 +36,12 @@
     "@types/node": "^18.16.0",
     "@types/nodemailer": "^6.4.9",
     "@types/prettier": "^2.7.2",
-    "@types/react": "18.3.32",
-    "@types/react-dom": "18.3.7",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@typescript-eslint/eslint-plugin": "^5.59.6",
     "@typescript-eslint/parser": "^5.59.6",
-    "eslint": "8.57.1",
-    "eslint-config-next": "14.2.35",
+    "eslint": "9.39.5",
+    "eslint-config-next": "15.5.29",
     "eslint-config-prettier": "^10.1.8",
     "eslint-plugin-prettier": "^5.5.7",
     "postcss": "^8.5.33",
@@ -52,7 +52,7 @@
     "typescript": "^5.0.4"
   },
   "resolutions": {
-    "@types/react": "18.3.32",
-    "@types/react-dom": "18.3.7"
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
   }
 }
