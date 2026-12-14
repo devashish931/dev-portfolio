@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { FiChevronDown, FiArrowDownRight } from "react-icons/fi";
+import React, { useRef } from "react";
+import { FiArrowDownRight } from "react-icons/fi";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import SocialMediaButtons from "../socialMediaButtons";
 import SectionLayout from "../layout/sectionLayout";
@@ -8,37 +8,14 @@ import Button from "../ui/button";
 import Tag from "../ui/tag";
 import cn from "@/lib/utils";
 import { SectionProps } from "@/types/common";
+import { ScrollIndicator } from "../scrollIndicator";
 
-const threshold = 100;
+/** How far the page scrolls before the scroll indicator hides. */
+const SCROLL_HIDE_THRESHOLD = 100;
 
 const HeroSection = ({ className, ...restProps }: SectionProps) => {
   const heroRef = useRef<HTMLElement | null>(null);
   const sentinelRef = useRef<HTMLDivElement>(null);
-  const [scrollIndicatorVisible, setScrollIndicatorVisible] = useState(true);
-
-  const scrollDown = () => {
-    if (typeof window === "undefined" || !heroRef.current) return;
-
-    window.scroll({
-      top: Math.min(heroRef.current.clientHeight, window.innerHeight) - 64,
-      behavior: "smooth",
-    });
-  };
-
-  useEffect(() => {
-    const sentinel = sentinelRef.current;
-    if (!sentinel) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry) setScrollIndicatorVisible(entry.isIntersecting);
-      },
-      { threshold: 0 },
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, []);
 
   return (
     <SectionLayout
@@ -54,7 +31,7 @@ const HeroSection = ({ className, ...restProps }: SectionProps) => {
       <div
         ref={sentinelRef}
         aria-hidden="true"
-        style={{ height: threshold }}
+        style={{ height: SCROLL_HIDE_THRESHOLD }}
         className="pointer-events-none absolute top-0 left-0 w-px"
       />
 
@@ -63,7 +40,7 @@ const HeroSection = ({ className, ...restProps }: SectionProps) => {
           <div className="flex flex-wrap items-center gap-3">
             {OPEN_TO_WORK && (
               <Tag size="sm">
-                <span className="mr-1.5 inline-block h-2.5 w-2.5 rounded-full bg-success" />
+                <span className="bg-success mr-1.5 inline-block h-2.5 w-2.5 rounded-full" />
                 Open to new opportunities
               </Tag>
             )}
@@ -200,22 +177,7 @@ const HeroSection = ({ className, ...restProps }: SectionProps) => {
           />
         </div>
 
-        <span
-          aria-hidden={true}
-          onClick={scrollDown}
-          className={cn(
-            "fixed bottom-4 left-[50%] z-50 hidden translate-x-[-50%] cursor-pointer transition-opacity duration-300 ease-in-out lg:block xl:absolute xl:-bottom-8",
-            scrollIndicatorVisible
-              ? "opacity-100"
-              : "pointer-events-none opacity-0",
-          )}
-        >
-          <span className="flex h-12 animate-bounce flex-col items-center justify-center">
-            <span className="text-brand/40 text-sm font-bold">Scroll</span>
-            <FiChevronDown className="-mt-1 h-6 w-6 animate-[color-switch_0.8s_linear_infinite]" />
-            <FiChevronDown className="-mt-3.5 h-6 w-6 animate-[color-switch_0.8s_linear_infinite_reverse]" />
-          </span>
-        </span>
+        <ScrollIndicator containerRef={heroRef} sentinelRef={sentinelRef} />
       </div>
     </SectionLayout>
   );
