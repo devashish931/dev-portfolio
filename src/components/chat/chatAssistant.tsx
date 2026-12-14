@@ -37,10 +37,9 @@ export default function ChatAssistant() {
         aria-expanded={isOpen}
         // Visually hidden while the panel is open, so keep it out of tab order too.
         tabIndex={isOpen ? -1 : 0}
-        aria-hidden={isOpen || undefined}
         aria-controls="chat-assistant-panel"
         className={cn(
-          "fixed right-5 bottom-5 z-50 gap-2 backdrop-blur-sm md:right-8 md:bottom-8",
+          "shadow-primary bg-surface/50! fixed right-5 bottom-5 z-50 gap-2 shadow-xl/30 backdrop-blur-sm md:right-8 md:bottom-8",
           isOpen && "pointer-events-none opacity-0",
         )}
       >

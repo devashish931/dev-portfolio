@@ -9,13 +9,13 @@ import {
 
 const contactSchema = z.object({
   name: z.string().trim().min(1).max(100),
-  email: z.string().trim().email().max(254),
+  email: z.string().trim().pipe(z.email().max(254)),
   message: z.string().trim().min(1).max(1000),
   // Honeypot: hidden from real users, bots tend to fill it in.
   company: z.string().max(0).optional(),
 });
 
-const isAllowed = createRateLimiter({ limit: 5, windowMs: 60 * 60 * 1000 });
+const isAllowed = createRateLimiter({ perHour: 5 });
 
 type ResponseData = { success: true } | { message: string };
 

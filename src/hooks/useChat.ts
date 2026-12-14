@@ -126,10 +126,7 @@ export function useChat() {
         const decoder = new TextDecoder();
 
         while (true) {
-          console.log("while loop");
-
           const { done, value } = await reader.read();
-          console.log("response", { done, value });
 
           if (done) break;
           if (!isCurrentRequest()) return;

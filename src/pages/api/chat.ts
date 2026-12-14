@@ -1,20 +1,19 @@
 import type { NextApiRequest, NextApiResponse } from "next";
 import { z } from "zod";
-import { mailOptions, transporter } from "@/lib/server/nodemailer";
-import {
-  createRateLimiter,
-  escapeHtml,
-  getClientIp,
-} from "@/lib/server/security";
+import { createRateLimiter, getClientIp } from "@/lib/server/security";
 import { GoogleGenAI } from "@google/genai";
 import { systemInstruction } from "@/lib/ai/instructions";
 
 const chatSchema = z.object({
-  message: z.string().trim().min(1).max(500),
+  message: z.string().trim().min(1).max(300),
   previousInteractionId: z.string().nullable().optional(),
 });
 
-const isAllowed = createRateLimiter({ limit: 10, windowMs: 60 * 60 * 1000 });
+const isAllowed = createRateLimiter({
+  perMinute: 5,
+  perHour: 10,
+  perDay: 20,
+});
 
 type ResponseData = { data: string; success: true } | { message: string };
 
@@ -41,25 +40,30 @@ const handler = async (
   }
 
   const { message, previousInteractionId } = parsed.data;
-  const safeMessage = escapeHtml(message).replace(/\n/g, "<br />");
-
   try {
     const stream = await ai.interactions.create({
       model: "gemini-3.5-flash-lite",
-      input: safeMessage,
+      input: message,
       stream: true,
       previous_interaction_id: previousInteractionId || undefined,
+      system_instruction: systemInstruction,
+      generation_config: {
+        max_output_tokens: 500,
+        thinking_level: "minimal",
+      },
     });
     res.status(200);
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("X-Accel-Buffering", "no");
-    console.log("system prompt", systemInstruction);
 
     try {
       for await (const event of stream) {
-        console.log("Gemini event:", event);
-        if (event.event_type === "step.delta" && event.delta.type === "text") {
+        if (
+          event.event_type === "step.delta" &&
+          event.delta.type === "text" &&
+          event.delta.text
+        ) {
           res.write(event.delta.text);
         }
 
@@ -74,8 +78,7 @@ const handler = async (
       res.destroy(err as Error);
     }
   } catch (err) {
-    console.error("Failed to send contact email", err);
-    return res.status(500).json({ message: "Failed to send message" });
+    return res.status(500).json({ message: "Assisstant request failed" });
   }
 };
 

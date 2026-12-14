@@ -18,32 +18,71 @@ export const getClientIp = (req: NextApiRequest): string => {
 };
 
 /**
- * Fixed-window, in-memory rate limiter. State lives per server instance, so on
- * serverless hosts it is best-effort; swap for a shared store (e.g. Upstash)
- * if stricter limits are needed.
+ * Fixed-window, in-memory rate limiter supporting minute, hour and day limits.
+ * State lives per server instance, so on serverless hosts it is best-effort;
+ * swap for a shared store (e.g. Upstash) if stricter limits are needed.
+ *
+ * A request is allowed only if it fits within every configured window.
+ * Rejected requests do not count toward any window.
  */
+type RateLimits = {
+  perMinute?: number;
+  perHour?: number;
+  perDay?: number;
+};
+
+type Entry = { count: number; resetAt: number };
+
+const MINUTE_MS = 60_000;
+const HOUR_MS = 60 * MINUTE_MS;
+const DAY_MS = 24 * HOUR_MS;
+
 export const createRateLimiter = ({
-  limit,
-  windowMs,
-}: {
-  limit: number;
-  windowMs: number;
-}) => {
-  const hits = new Map<string, { count: number; resetAt: number }>();
+  perMinute,
+  perHour,
+  perDay,
+}: RateLimits) => {
+  const windows = [
+    { limit: perMinute, ms: MINUTE_MS },
+    { limit: perHour, ms: HOUR_MS },
+    { limit: perDay, ms: DAY_MS },
+  ].filter(
+    (w): w is { limit: number; ms: number } => typeof w.limit === "number",
+  );
+
+  // One entry per configured window, in the same order as `windows`.
+  const hits = new Map<string, Entry[]>();
 
   return (key: string): boolean => {
     const now = Date.now();
-    const entry = hits.get(key);
+    const entries = hits.get(key) ?? [];
 
-    if (!entry || entry.resetAt <= now) {
-      hits.set(key, { count: 1, resetAt: now + windowMs });
-      if (hits.size > 10_000) {
-        hits.forEach((value, k) => value.resetAt <= now && hits.delete(k));
+    // Pass 1: reject without consuming quota if any window is exhausted.
+    const isExhausted = windows.some((w, i) => {
+      const entry = entries[i];
+      return !!entry && entry.resetAt > now && entry.count >= w.limit;
+    });
+
+    if (isExhausted) return false;
+
+    // Pass 2: all windows have room, so record the hit in each.
+    windows.forEach((w, i) => {
+      const entry = entries[i];
+      if (!entry || entry.resetAt <= now) {
+        entries[i] = { count: 1, resetAt: now + w.ms };
+      } else {
+        entry.count += 1;
       }
-      return true;
+    });
+    hits.set(key, entries);
+
+    // Best-effort cleanup: drop keys whose windows have all expired.
+    if (hits.size > 10_000) {
+      hits.forEach((es, k) => {
+        if (es.every((e) => e.resetAt <= now)) hits.delete(k);
+      });
     }
 
-    entry.count += 1;
-    return entry.count <= limit;
+    return true;
   };
 };

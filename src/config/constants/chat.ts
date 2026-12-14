@@ -1,5 +1,5 @@
 /** Max characters a visitor can type in one message. Keep in sync with the API route. */
-export const CHAT_MAX_INPUT = 500;
+export const CHAT_MAX_INPUT = 300;
 
 export const CHAT_SUGGESTIONS = [
   "What's his core tech stack?",

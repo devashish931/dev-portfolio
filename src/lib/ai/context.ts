@@ -1,4 +1,5 @@
-import { ABOUT_DETAILS, PRINCIPLES } from "@/config/constants/about";
+import { OPEN_TO_WORK } from "@/config/appConfig";
+import { ABOUT_DETAILS } from "@/config/constants/about";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import { EXPERIENCES } from "@/config/constants/experiences";
 import { PROJECTS } from "@/config/constants/projects";
@@ -9,38 +10,26 @@ export const portfolioContext = {
     fullName: SUBJECT_DATA.fullName,
     contact: SUBJECT_DATA.contact,
     education: SUBJECT_DATA.education,
-    experience: SUBJECT_DATA.experience,
+    totalExperience: SUBJECT_DATA.experience,
     location: SUBJECT_DATA.location,
     role: SUBJECT_DATA.role,
-    social: SUBJECT_DATA.social,
+    social: `${SUBJECT_DATA.social.linkedin} | ${SUBJECT_DATA.social.github}`,
+    availability: "open to work",
   },
-  about: ABOUT_DETAILS,
+  about: ABOUT_DETAILS[0],
   experience: EXPERIENCES?.map(
-    ({
-      company,
-      endDate,
-      startDate,
+    ({ company, endDate, startDate, responsibilities, position }) => ({
+      meta: `${position} at ${company}`,
+      period: `${startDate} - ${endDate}`,
       responsibilities,
-      position,
-      location,
-    }) => ({
-      company,
-      endDate,
-      startDate,
-      responsibilities,
-      position,
-      location,
     }),
   ),
   projects: PROJECTS.map(
     ({ title, year, link, role, responsibilities, technologies }) => ({
-      title,
-      year,
-      link,
-      role,
+      meta: `${title} | ${year} | ${role}${!link?.startsWith("https://docs.google.com") ? ` | ${link}` : ""}`,
       responsibilities,
-      technologies,
+      technologies: technologies?.join(", "),
     }),
   ),
-  skills: SKILLS?.map(({ category, name }) => ({ category, name })),
+  skills: SKILLS?.map(({ name }) => name).join(", "),
 };

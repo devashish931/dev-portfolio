@@ -46,27 +46,28 @@ function ChatHeader({
           {isStreaming ? "Typing…" : "AI assistant"}
         </p>
       </div>
-
-      {canReset && (
+      <div>
+        {canReset && (
+          <Button
+            variant="ghost"
+            size="icon"
+            aria-label="Start a new chat"
+            onClick={onReset}
+            className="text-muted! focus-visible:ring-accent p-2!"
+          >
+            <FiRotateCcw className="size-4" />
+          </Button>
+        )}
         <Button
           variant="ghost"
           size="icon"
-          aria-label="Start a new chat"
-          onClick={onReset}
+          aria-label="Close assistant"
+          onClick={onClose}
           className="text-muted! focus-visible:ring-accent p-2!"
         >
-          <FiRotateCcw className="size-4" />
+          <FiX className="size-5" />
         </Button>
-      )}
-      <Button
-        variant="ghost"
-        size="icon"
-        aria-label="Close assistant"
-        onClick={onClose}
-        className="text-muted! focus-visible:ring-accent p-2!"
-      >
-        <FiX className="size-5" />
-      </Button>
+      </div>
     </header>
   );
 }
