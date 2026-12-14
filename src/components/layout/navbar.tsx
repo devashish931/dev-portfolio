@@ -102,7 +102,7 @@ const Navbar = ({ onChange }: NavbarProps) => {
               </li>
             ))}
             <li>
-              <ThemeSelector />
+              <ThemeSelector className="ml-2" />
             </li>
             <li>
               <Button

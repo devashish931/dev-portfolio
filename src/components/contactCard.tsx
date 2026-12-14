@@ -25,7 +25,7 @@ export function ContactCard({
       <span className="min-w-0">
         <span className="text-primary-text/70 block text-sm">{label}</span>
 
-        <span className="block font-semibold break-all text-white">
+        <span className="block font-semibold break-all text-heading">
           {value}
         </span>
       </span>

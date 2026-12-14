@@ -1,10 +1,37 @@
 @import "tailwindcss";
+@plugin "@tailwindcss/typography";
 
-@custom-variant dark (&:is(.dark *));
+/* `light:` / `dark:` utilities for one-off tweaks; prefer semantic tokens. */
+@custom-variant light (&:where([data-theme="daylight"], [data-theme="daylight"] *));
+@custom-variant dark (&:where(:root:not([data-theme="daylight"]), :root:not([data-theme="daylight"]) *));
 
 /* ========================================
    THEME CONFIGURATION
 ======================================== */
+
+/*
+ * Semantic tokens shared by every dark theme. Themes below only override
+ * the palette; the light theme overrides these too.
+ *
+ * --heading     strongest text (titles, values)
+ * --on-primary  text/icons on a solid primary background
+ * --on-accent   text/icons on a solid accent background
+ * --border      neutral hairline border
+ * --overlay     scrim behind drawers and modals
+ * --danger      errors
+ * --success     positive status (e.g. "open to work")
+ */
+:root {
+  color-scheme: dark;
+
+  --heading: rgb(255 255 255);
+  --on-primary: rgb(255 255 255);
+  --on-accent: rgb(0 0 0);
+  --border: rgb(148 163 184 / 0.2);
+  --overlay: rgb(0 0 0 / 0.7);
+  --danger: rgb(248 113 113);
+  --success: rgb(34 197 94);
+}
 
 :root,
 [data-theme="indigo"] {
@@ -93,6 +120,33 @@
   --image-tint: rgb(145 91 65);
 }
 
+/* Daylight: light theme, Indigo + Teal */
+[data-theme="daylight"] {
+  color-scheme: light;
+
+  --primary: rgb(79 70 229);
+  --primary-text: rgb(51 65 85);
+  --brand: rgb(79 70 229);
+  --accent: rgb(15 118 110);
+
+  --background: rgb(248 250 252);
+  --surface: rgb(255 255 255);
+  --elevated: rgb(241 245 249);
+
+  --muted: rgb(71 85 105);
+  --subtle: rgb(100 116 139);
+
+  --image-tint: rgb(99 102 241);
+
+  --heading: rgb(15 23 42);
+  --on-primary: rgb(255 255 255);
+  --on-accent: rgb(255 255 255);
+  --border: rgb(15 23 42 / 0.12);
+  --overlay: rgb(15 23 42 / 0.45);
+  --danger: rgb(220 38 38);
+  --success: rgb(22 163 74);
+}
+
 /* ========================================
    TAILWIND THEME TOKENS
 ======================================== */
@@ -118,6 +172,14 @@
   --color-subtle: var(--subtle);
 
   --color-image-tint: var(--image-tint);
+
+  --color-heading: var(--heading);
+  --color-on-primary: var(--on-primary);
+  --color-on-accent: var(--on-accent);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
 
   --ease-anticipate: cubic-bezier(1, -0.6, 0.585, 0.965);
 
@@ -173,7 +235,7 @@
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--border, currentcolor);
   }
 
   body {

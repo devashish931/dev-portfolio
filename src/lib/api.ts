@@ -9,3 +9,13 @@ export const sendContactForm = async (data: any) => {
   });
   return response;
 };
+
+export const sendAIQuery = async (data: any, signal: AbortSignal) => {
+  const response = await fetch("/api/chat", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: data,
+    signal,
+  });
+  return response;
+};

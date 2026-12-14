@@ -10,6 +10,7 @@ export const env = createEnv({
     NODE_ENV: z.enum(["development", "test", "production"]),
     NODEMAILER_EMAIL: z.string(),
     NODEMAILER_PW: z.string(),
+    GEMINI_API_KEY: z.string().min(1).optional(),
   },
 
   /**
@@ -29,6 +30,7 @@ export const env = createEnv({
     NODE_ENV: process.env.NODE_ENV,
     NODEMAILER_PW: process.env.NODEMAILER_PW,
     NODEMAILER_EMAIL: process.env.NODEMAILER_EMAIL,
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
   },
   /**
    * Run `build` or `dev` with `SKIP_ENV_VALIDATION` to skip env validation.

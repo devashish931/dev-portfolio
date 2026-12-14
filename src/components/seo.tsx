@@ -10,12 +10,12 @@ type SEOProps = {
 };
 
 const SITE_NAME = SUBJECT_DATA.fullName;
-const SITE_URL = "https://devtrehan.in";
+const SITE_URL = SUBJECT_DATA.siteUrl;
 const DEFAULT_IMAGE = "/images/og-image.webp";
 
 export default function SEO({
   title,
-  description = "Senior Frontend Developer with 5+ years of experience building mordern web applications using React, Next.js, and TypeScript.",
+  description = "Senior Frontend Developer with 5+ years of experience building modern web applications using React, Next.js, and TypeScript.",
   path = "/",
   image = DEFAULT_IMAGE,
   noIndex = false,

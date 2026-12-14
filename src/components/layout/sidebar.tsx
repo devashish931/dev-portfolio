@@ -8,6 +8,7 @@ import cn from "@/lib/utils";
 import NavLink from "../navLink";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import { ThemeSelector } from "../themeSelector";
+import { useBodyScrollLock } from "@/hooks/useBodyScrollLock";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -18,6 +19,8 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
   ({ isOpen, onClose }, ref) => {
     const { pathname } = useRouter();
 
+    useBodyScrollLock(isOpen);
+
     const isActiveLink = (path: string, currentPath: string) => {
       if (path === ROUTES.HOME) {
         return currentPath.split("?")[0] === ROUTES.HOME;
@@ -25,22 +28,10 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
       return currentPath.startsWith(path);
     };
 
-    useEffect(() => {
-      if (!isOpen) return;
-
-      const originalOverflow = document.body.style.overflow;
-
-      document.body.style.overflow = "hidden";
-
-      return () => {
-        document.body.style.overflow = originalOverflow;
-      };
-    }, [isOpen]);
-
     return (
       <div
         className={cn(
-          "bg-black/70 transition-all duration-500 md:hidden",
+          "bg-overlay transition-all duration-500 md:hidden",
           isOpen ? "fixed top-0 left-0 h-screen w-full" : "",
         )}
       >
@@ -118,7 +109,7 @@ const Sidebar = forwardRef<HTMLDivElement, SidebarProps>(
                 as="Link"
                 href={SUBJECT_DATA.resume}
                 variant="solid-accent"
-                className="h-14 w-full justify-center text-base font-bold text-black"
+                className="h-14 w-full justify-center text-base font-bold"
                 target="_blank"
                 rel="noreferrer"
               >

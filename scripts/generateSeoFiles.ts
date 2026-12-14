@@ -1,10 +1,11 @@
 import { ROUTES } from "@/config/appConfig";
 import { PROJECTS } from "@/config/constants/projects";
+import { SUBJECT_DATA } from "@/config/constants/common";
 import fs from "node:fs";
 import path from "node:path";
 
-const SITE_URL = "https://devtrehan.in";
-const SITE_NAME = "Devashish Trehan";
+const SITE_URL = SUBJECT_DATA.siteUrl;
+const SITE_NAME = SUBJECT_DATA.fullName;
 
 const OUTPUT_DIR = path.join(process.cwd(), "public");
 
