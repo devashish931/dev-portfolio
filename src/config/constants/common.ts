@@ -6,7 +6,7 @@ export const SUBJECT_DATA = {
   fullName: "Devashish Trehan",
   siteUrl: "https://devtrehan.in",
   role: "Senior Frontend Developer",
-  location: "Agra, India",
+  location: "Noida, India",
   experience: "5+ years",
   education: "BCA, Computer Applications",
   image: "/images/dev-1.webp",

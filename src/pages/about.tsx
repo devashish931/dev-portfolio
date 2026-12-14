@@ -5,33 +5,13 @@ import { FiArrowRight } from "react-icons/fi";
 import { ROUTES } from "@/config/appConfig";
 import { SUBJECT_DATA } from "@/config/constants/common";
 import SEO from "@/components/seo";
+import { ABOUT_DETAILS, PRINCIPLES } from "@/config/constants/about";
 
 const PROFILE_DETAILS = [
   { label: "Role", value: SUBJECT_DATA.role },
   { label: "Experience", value: SUBJECT_DATA.experience },
   { label: "Education", value: SUBJECT_DATA.education },
   { label: "Location", value: SUBJECT_DATA.location },
-];
-
-const PRINCIPLES = [
-  {
-    number: "01",
-    title: "Performance first",
-    description:
-      "I focus on rendering strategies, lean bundles and Core Web Vitals to build fast, responsive applications.",
-  },
-  {
-    number: "02",
-    title: "Reusable by design",
-    description:
-      "I build maintainable component architectures and shared systems that keep applications consistent as they grow.",
-  },
-  {
-    number: "03",
-    title: "Outcome driven",
-    description:
-      "I approach problems with a practical mindset, make informed technical decisions and focus on delivering meaningful results.",
-  },
 ];
 
 export default function AboutPage() {
@@ -46,25 +26,9 @@ export default function AboutPage() {
         {/* Introduction */}
         <section className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-16">
           <div className="text-primary-text/80 max-w-2xl space-y-5 text-base leading-7">
-            <p>
-              I am a Senior Frontend Developer with 5+ years of experience
-              building scalable web applications with React, Next.js, TypeScript
-              and other modern frontend technologies. My work focuses on
-              frontend architecture, performance optimization, reusable
-              components and CMS integration.
-            </p>
-
-            <p>
-              I have worked on production applications, collaborated with
-              cross-functional teams and taken ownership of frontend development
-              from technical planning to delivery.
-            </p>
-
-            <p>
-              What sets me apart is my ability to understand complex
-              requirements, pick up new technologies quickly and turn problems
-              into maintainable solutions that work well as products grow.
-            </p>
+            {ABOUT_DETAILS?.map((item, index) => (
+              <p key={index}>{item}</p>
+            ))}
 
             <div className="flex flex-col gap-3 pt-2 sm:flex-row">
               <Button
@@ -99,7 +63,7 @@ export default function AboutPage() {
                 <span className="text-primary-text/90 text-sm">
                   {detail.label}
                 </span>
-                <span className="text-right text-sm font-semibold text-heading">
+                <span className="text-heading text-right text-sm font-semibold">
                   {detail.value}
                 </span>
               </div>
@@ -114,7 +78,7 @@ export default function AboutPage() {
               How I work
             </p>
 
-            <h2 className="text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+            <h2 className="text-heading text-3xl font-bold tracking-tight sm:text-4xl">
               Principles I bring to a team
             </h2>
           </div>
@@ -129,7 +93,7 @@ export default function AboutPage() {
                   {principle.number}
                 </span>
 
-                <h3 className="mt-4 text-lg font-semibold text-heading">
+                <h3 className="text-heading mt-4 text-lg font-semibold">
                   {principle.title}
                 </h3>
 

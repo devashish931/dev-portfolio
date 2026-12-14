@@ -7,6 +7,7 @@ import {
   getClientIp,
 } from "@/lib/server/security";
 import { GoogleGenAI } from "@google/genai";
+import { systemInstruction } from "@/lib/ai/instructions";
 
 const chatSchema = z.object({
   message: z.string().trim().min(1).max(500),
@@ -53,6 +54,7 @@ const handler = async (
     res.setHeader("Content-Type", "text/plain; charset=utf-8");
     res.setHeader("Cache-Control", "no-cache, no-transform");
     res.setHeader("X-Accel-Buffering", "no");
+    console.log("system prompt", systemInstruction);
 
     try {
       for await (const event of stream) {
