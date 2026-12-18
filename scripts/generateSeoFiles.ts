@@ -12,8 +12,6 @@ const OUTPUT_DIR = path.join(process.cwd(), "public");
 const staticPages = Object.values(ROUTES);
 
 function generateSitemap() {
-  const lastmod = new Date().toISOString();
-
   const projectPages = PROJECTS.map((project) => `/projects/${project.slug}`);
 
   const pages = [...staticPages, ...projectPages];
@@ -23,7 +21,6 @@ function generateSitemap() {
       (pagePath) => `
   <url>
     <loc>${SITE_URL}${pagePath}</loc>
-    <lastmod>${lastmod}</lastmod>
   </url>`,
     )
     .join("");
